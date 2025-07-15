@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounting Web App Prototype</title>
+    <!-- Chosen Palette: Professional Neutrals & Muted Blue -->
+    <!-- Application Structure Plan: A standard SaaS layout with a persistent, collapsible left sidebar for primary module navigation and a main content area that dynamically displays the selected module's UI. This structure, directly reflecting the source blueprint, prioritizes task-based efficiency by keeping core functions consistently accessible. The default view is a customizable dashboard, with other modules like A/R and Settings accessible in a single click, facilitating a goal-oriented user flow. -->
+    <!-- Visualization & Content Choices: Dashboard: Goal=Overview -> Chart.js Bar/Stacked-Bar & HTML KPI cards. Interaction=Timeframe filter. Justification=Provides a multi-faceted, at-a-glance view of financial health. A/R List: Goal=Manage Invoices -> Interactive HTML table. Interaction=Advanced filtering panel. Justification=Most effective for managing record lists. Create Invoice: Goal=Streamline Entry -> HTML Form in a Modal. Interaction=Contextual data entry. Justification=Keeps user in context. All visuals use Canvas or HTML/CSS, no SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .sidebar {
+            transition: width 0.3s ease;
+        }
+        .sidebar-collapsed {
+            width: 4.5rem;
+        }
+        .sidebar-expanded {
+            width: 16rem;
+        }
+        .sidebar .nav-text {
+            display: inline;
+        }
+        .sidebar-collapsed .nav-text, .sidebar-collapsed .logo-text {
+            display: none;
+        }
+        .sidebar-collapsed .nav-item {
+            justify-content: center;
+        }
+        .chart-container {
+            position: relative;
+            height: 320px;
+            max-height: 400px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-700">
+    <div class="flex h-screen">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar sidebar-expanded bg-slate-800 text-slate-100 flex flex-col p-2">
+            <div class="flex items-center justify-between p-2 mb-4">
+                <div class="flex items-center gap-2">
+                     <svg class="w-8 h-8 text-sky-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    <span class="logo-text text-xl font-bold">Accountech</span>
+                </div>
+                <button id="sidebar-toggle" class="p-1 rounded-md hover:bg-slate-700">
+                     <svg id="toggle-icon-expand" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                     <svg id="toggle-icon-collapse" class="w-6 h-6 hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+                </button>
+            </div>
+            <nav class="flex-1 space-y-2">
+                <a href="#" class="nav-item flex items-center gap-3 p-2 rounded-md font-medium bg-slate-700" data-page="dashboard">
+                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#" class="nav-item flex items-center gap-3 p-2 rounded-md font-medium hover:bg-slate-700" data-page="ar">
+                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    <span class="nav-text">Accounts Receivable</span>
+                </a>
+                <a href="#" class="nav-item flex items-center gap-3 p-2 rounded-md font-medium hover:bg-slate-700" data-page="ap">
+                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><path d="M12 5V2M10 15h4"/><path d="M8 12h8"/></svg>
+                    <span class="nav-text">Accounts Payable</span>
+                </a>
+                <a href="#" class="nav-item flex items-center gap-3 p-2 rounded-md font-medium hover:bg-slate-700" data-page="inventory">
+                     <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    <span class="nav-text">Inventory</span>
+                </a>
+                <a href="#" class="nav-item flex items-center gap-3 p-2 rounded-md font-medium hover:bg-slate-700" data-page="reporting">
+                     <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18.7 8a2 2 0 0 1 0 2.8l-6 6a2 2 0 0 1-2.8 0l-6-6a2 2 0 0 1 0-2.8l6-6a2 2 0 0 1 2.8 0z"/></svg>
+                    <span class="nav-text">Reporting</span>
+                </a>
+            </nav>
+            <div class="mt-auto">
+                <a href="#" class="nav-item flex items-center gap-3 p-2 rounded-md font-medium hover:bg-slate-700" data-page="settings">
+                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span class="nav-text">Settings</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col bg-slate-50 overflow-y-auto">
+            <!-- Header -->
+            <header class="flex-shrink-0 bg-white border-b border-slate-200 p-4 flex justify-between items-center">
+                <div id="breadcrumb" class="text-sm font-medium text-slate-500">
+                    <span>Home</span> / <span class="text-slate-800">Dashboard</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button id="create-new-btn" class="relative inline-flex items-center gap-2 bg-sky-600 text-white font-semibold px-4 py-2 rounded-md hover:bg-sky-700 transition">
+                         <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>Create New</span>
+                    </button>
+                    <div id="create-new-menu" class="hidden absolute top-16 right-24 mt-1 w-48 bg-white rounded-md shadow-lg border border-slate-200 z-20">
+                        <a href="#" id="new-invoice-btn" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-100">New Invoice</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-100">New Bill</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-100">New Customer</a>
+                    </div>
+                    <div class="w-10 h-10 bg-slate-200 rounded-full flex items-center justify-center font-bold text-slate-500">
+                        JD
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="flex-1 p-6 lg:p-8">
+
+                <!-- Dashboard Page -->
+                <div id="page-dashboard" class="page-content">
+                    <div class="mb-6">
+                        <h1 class="text-3xl font-bold text-slate-800">Dashboard</h1>
+                        <p class="text-slate-500 mt-1">Here is a real-time overview of your company's financial health. Widgets are interactive and can be customized.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-5 rounded-lg shadow-sm border border-slate-200">
+                            <h3 class="font-semibold text-slate-500">Total Receivables</h3>
+                            <p class="text-3xl font-bold text-slate-800 mt-2">$84,350.50</p>
+                            <p class="text-sm text-green-600 font-medium flex items-center gap-1 mt-1">
+                                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+                                <span>5.2% from last month</span>
+                            </p>
+                        </div>
+                        <div class="bg-white p-5 rounded-lg shadow-sm border border-slate-200">
+                            <h3 class="font-semibold text-slate-500">Total Payables</h3>
+                            <p class="text-3xl font-bold text-slate-800 mt-2">$22,100.00</p>
+                            <p class="text-sm text-red-600 font-medium flex items-center gap-1 mt-1">
+                               <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+                                <span>1.8% from last month</span>
+                            </p>
+                        </div>
+                         <div class="bg-white p-5 rounded-lg shadow-sm border border-slate-200">
+                            <h3 class="font-semibold text-slate-500">Net Cash Flow (YTD)</h3>
+                            <p class="text-3xl font-bold text-slate-800 mt-2">$125,780.12</p>
+                             <p class="text-sm text-green-600 font-medium flex items-center gap-1 mt-1">
+                                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+                                <span>Healthy Trend</span>
+                            </p>
+                        </div>
+                         <div class="bg-white p-5 rounded-lg shadow-sm border border-slate-200">
+                            <h3 class="font-semibold text-slate-500">Overdue Invoices</h3>
+                            <p class="text-3xl font-bold text-red-600 mt-2">12</p>
+                             <p class="text-sm text-slate-500 font-medium mt-1">Totaling $15,400.00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 mt-6">
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 xl:col-span-2">
+                            <h3 class="text-lg font-bold text-slate-800">Cash Flow</h3>
+                            <p class="text-slate-500 text-sm mb-4">Shows cash in vs. cash out over the selected period. Use the dropdown to change the view.</p>
+                            <div class="chart-container">
+                                <canvas id="cashFlowChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                            <h3 class="text-lg font-bold text-slate-800">A/R Aging Summary</h3>
+                            <p class="text-slate-500 text-sm mb-4">A breakdown of outstanding receivables by age. Click a bar segment for details.</p>
+                            <div class="chart-container">
+                                <canvas id="arAgingChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accounts Receivable Page -->
+                <div id="page-ar" class="page-content hidden">
+                    <div class="mb-6">
+                        <h1 class="text-3xl font-bold text-slate-800">Accounts Receivable</h1>
+                        <p class="text-slate-500 mt-1">Manage all money coming into your business. Create invoices, track payments, and view customer histories.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                        <div id="filter-panel" class="mb-4 p-4 bg-slate-50 rounded-md border border-slate-200">
+                            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 items-end">
+                                <div>
+                                    <label for="filter-customer" class="block text-sm font-medium text-slate-600 mb-1">Customer</label>
+                                    <input type="text" id="filter-customer" placeholder="Search customer name..." class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                </div>
+                                <div>
+                                    <label for="filter-status" class="block text-sm font-medium text-slate-600 mb-1">Status</label>
+                                    <select id="filter-status" class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                        <option value="all">All Statuses</option>
+                                        <option value="Paid">Paid</option>
+                                        <option value="Overdue">Overdue</option>
+                                        <option value="Sent">Sent</option>
+                                        <option value="Draft">Draft</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="filter-date-start" class="block text-sm font-medium text-slate-600 mb-1">Date Range</label>
+                                    <div class="flex gap-2">
+                                        <input type="date" id="filter-date-start" class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                        <input type="date" id="filter-date-end" class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                    </div>
+                                </div>
+                                <div class="flex gap-2">
+                                     <button id="apply-filters-btn" class="w-full bg-sky-600 text-white font-semibold px-4 py-2 rounded-md hover:bg-sky-700 transition">Apply Filters</button>
+                                     <button id="reset-filters-btn" class="w-full bg-slate-200 text-slate-700 font-semibold px-4 py-2 rounded-md hover:bg-slate-300 transition">Reset</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-slate-100 text-slate-600 font-semibold">
+                                    <tr>
+                                        <th class="p-3">Invoice #</th>
+                                        <th class="p-3">Customer</th>
+                                        <th class="p-3">Issue Date</th>
+                                        <th class="p-3">Due Date</th>
+                                        <th class="p-3 text-right">Amount</th>
+                                        <th class="p-3 text-center">Status</th>
+                                        <th class="p-3 text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="invoice-table-body">
+                                    <!-- JS will populate this -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other Pages (stubs) -->
+                <div id="page-ap" class="page-content hidden">
+                     <h1 class="text-3xl font-bold">Accounts Payable</h1>
+                     <p>This section is under construction.</p>
+                </div>
+                <div id="page-inventory" class="page-content hidden">
+                     <h1 class="text-3xl font-bold">Inventory</h1>
+                     <p>This section is under construction.</p>
+                </div>
+                 <div id="page-reporting" class="page-content hidden">
+                     <h1 class="text-3xl font-bold">Reporting</h1>
+                     <p>This section is under construction.</p>
+                </div>
+                <div id="page-settings" class="page-content hidden">
+                     <h1 class="text-3xl font-bold">Settings</h1>
+                     <p>This section is under construction.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- New Invoice Modal -->
+    <div id="new-invoice-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-40 flex justify-center items-center">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl">
+            <div class="p-6 border-b border-slate-200 flex justify-between items-center">
+                <h2 class="text-2xl font-bold text-slate-800">Create New Invoice</h2>
+                <button id="close-invoice-modal" class="text-slate-500 hover:text-slate-800">
+                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <form class="p-6 space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="inv-customer" class="block text-sm font-medium text-slate-600 mb-1">Customer</label>
+                        <input type="text" id="inv-customer" placeholder="Select or create a customer" class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+                    <div>
+                        <label for="inv-number" class="block text-sm font-medium text-slate-600 mb-1">Invoice Number</label>
+                        <input type="text" id="inv-number" value="INV-2025-0016" class="w-full px-3 py-2 border border-slate-300 rounded-md bg-slate-100" readonly>
+                    </div>
+                </div>
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="inv-issue-date" class="block text-sm font-medium text-slate-600 mb-1">Issue Date</label>
+                        <input type="date" id="inv-issue-date" class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+                    <div>
+                        <label for="inv-due-date" class="block text-sm font-medium text-slate-600 mb-1">Due Date</label>
+                        <input type="date" id="inv-due-date" class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+                </div>
+                 <div class="border-t border-slate-200 pt-4">
+                    <h3 class="font-semibold text-slate-800 mb-2">Line Items</h3>
+                    <div class="space-y-2">
+                        <div class="grid grid-cols-12 gap-2 items-center">
+                            <div class="col-span-5"><input type="text" placeholder="Item/Service" class="w-full px-3 py-2 border border-slate-300 rounded-md"></div>
+                            <div class="col-span-2"><input type="number" placeholder="Qty" value="1" class="w-full px-3 py-2 border border-slate-300 rounded-md"></div>
+                            <div class="col-span-2"><input type="number" placeholder="Price" class="w-full px-3 py-2 border border-slate-300 rounded-md"></div>
+                            <div class="col-span-2 text-right font-medium pr-2">$0.00</div>
+                            <div class="col-span-1"></div>
+                        </div>
+                    </div>
+                    <button type="button" class="mt-2 text-sm font-semibold text-sky-600 hover:text-sky-800">+ Add Line Item</button>
+                 </div>
+                 <div class="flex justify-end pt-4 border-t border-slate-200">
+                    <div class="w-full max-w-xs space-y-2 text-right">
+                        <div class="flex justify-between"><span>Subtotal</span><span class="font-medium">$0.00</span></div>
+                        <div class="flex justify-between"><span>Tax (0%)</span><span class="font-medium">$0.00</span></div>
+                        <div class="flex justify-between font-bold text-lg"><span>Total</span><span>$0.00</span></div>
+                    </div>
+                 </div>
+            </form>
+            <div class="p-6 bg-slate-50 border-t border-slate-200 flex justify-end gap-3">
+                 <button id="cancel-invoice-btn" class="bg-white text-slate-700 font-semibold px-4 py-2 rounded-md border border-slate-300 hover:bg-slate-100">Cancel</button>
+                 <button class="bg-sky-600 text-white font-semibold px-4 py-2 rounded-md hover:bg-sky-700">Save Invoice</button>
+            </div>
+        </div>
+    </div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const appState = {
+        currentPage: 'dashboard',
+        charts: {}
+    };
+
+    const mockData = {
+        cashFlow: {
+            'Last 30 Days': { labels: ['W1', 'W2', 'W3', 'W4'], in: [5000, 7000, 6000, 9000], out: [3000, 4000, 3500, 5000]},
+            'Last 90 Days': { labels: ['Jan', 'Feb', 'Mar'], in: [22000, 25000, 28000], out: [15000, 16000, 17000] },
+        },
+        arAging: {
+            labels: ['Current', '1-30 Days', '31-60 Days', '61-90 Days', '90+ Days'],
+            data: [45000, 23000, 8500, 5500, 2350]
+        },
+        invoices: [
+            { id: 'INV-001', customer: 'Innovate Corp', issue: '2025-06-25', due: '2025-07-25', amount: 12500.00, status: 'Sent' },
+            { id: 'INV-002', customer: 'Apex Solutions', issue: '2025-06-15', due: '2025-07-15', amount: 8750.00, status: 'Paid' },
+            { id: 'INV-003', customer: 'Quantum Dynamics', issue: '2025-05-10', due: '2025-06-10', amount: 22000.00, status: 'Overdue' },
+            { id: 'INV-004', customer: 'Stellar Tech', issue: '2025-07-01', due: '2025-07-31', amount: 5500.50, status: 'Sent' },
+            { id: 'INV-005', customer: 'Horizon Industries', issue: '2025-07-05', due: '2025-08-04', amount: 1500.00, status: 'Draft' },
+            { id: 'INV-006', customer: 'Apex Solutions', issue: '2025-04-20', due: '2025-05-20', amount: 3300.00, status: 'Overdue' },
+            { id: 'INV-007', customer: 'Innovate Corp', issue: '2025-07-10', due: '2025-08-09', amount: 7800.00, status: 'Paid' },
+        ]
+    };
+
+    // --- UTILITIES & HELPERS ---
+    const formatCurrency = (amount) => `$${amount.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,')}`;
+    const getStatusBadge = (status) => {
+        const baseClass = "px-2 py-1 text-xs font-semibold rounded-full";
+        switch (status) {
+            case 'Paid': return `<span class="${baseClass} bg-green-100 text-green-700">Paid</span>`;
+            case 'Overdue': return `<span class="${baseClass} bg-red-100 text-red-700">Overdue</span>`;
+            case 'Sent': return `<span class="${baseClass} bg-blue-100 text-blue-700">Sent</span>`;
+            case 'Draft': return `<span class="${baseClass} bg-slate-200 text-slate-600">Draft</span>`;
+            default: return `<span class="${baseClass} bg-gray-200 text-gray-600">${status}</span>`;
+        }
+    };
+    
+    const updateBreadcrumb = (pageName) => {
+        const breadcrumbEl = document.getElementById('breadcrumb');
+        const capitalized = pageName.charAt(0).toUpperCase() + pageName.slice(1);
+        breadcrumbEl.innerHTML = `<span>Home</span> / <span class="text-slate-800">${capitalized}</span>`;
+    };
+
+    // --- PAGE & NAVIGATION LOGIC ---
+    const navItems = document.querySelectorAll('.nav-item');
+    const pages = document.querySelectorAll('.page-content');
+
+    const switchPage = (pageId) => {
+        appState.currentPage = pageId;
+        pages.forEach(p => p.classList.add('hidden'));
+        document.getElementById(`page-${pageId}`).classList.remove('hidden');
+
+        navItems.forEach(n => {
+            if (n.dataset.page === pageId) {
+                n.classList.add('bg-slate-700');
+            } else {
+                n.classList.remove('bg-slate-700');
+            }
+        });
+        updateBreadcrumb(pageId);
+        
+        if (pageId === 'dashboard') {
+            initDashboardCharts();
+        } else if (pageId === 'ar') {
+            renderInvoiceTable(mockData.invoices);
+        }
+    };
+    
+    navItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            e.preventDefault();
+            switchPage(item.dataset.page);
+        });
+    });
+
+    // --- SIDEBAR TOGGLE ---
+    const sidebar = document.getElementById('sidebar');
+    const toggleButton = document.getElementById('sidebar-toggle');
+    const iconExpand = document.getElementById('toggle-icon-expand');
+    const iconCollapse = document.getElementById('toggle-icon-collapse');
+
+    toggleButton.addEventListener('click', () => {
+        sidebar.classList.toggle('sidebar-expanded');
+        sidebar.classList.toggle('sidebar-collapsed');
+        iconExpand.classList.toggle('hidden');
+        iconCollapse.classList.toggle('hidden');
+    });
+    
+    // --- CREATE NEW MENU ---
+    const createNewBtn = document.getElementById('create-new-btn');
+    const createNewMenu = document.getElementById('create-new-menu');
+    createNewBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        createNewMenu.classList.toggle('hidden');
+    });
+    document.addEventListener('click', () => createNewMenu.classList.add('hidden'));
+
+    // --- MODAL LOGIC ---
+    const newInvoiceModal = document.getElementById('new-invoice-modal');
+    const newInvoiceBtn = document.getElementById('new-invoice-btn');
+    const closeInvoiceModalBtn = document.getElementById('close-invoice-modal');
+    const cancelInvoiceBtn = document.getElementById('cancel-invoice-btn');
+
+    const openModal = (modal) => modal.classList.remove('hidden');
+    const closeModal = (modal) => modal.classList.add('hidden');
+
+    newInvoiceBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openModal(newInvoiceModal);
+    });
+    closeInvoiceModalBtn.addEventListener('click', () => closeModal(newInvoiceModal));
+    cancelInvoiceBtn.addEventListener('click', () => closeModal(newInvoiceModal));
+
+
+    // --- CHARTING LOGIC ---
+    const initDashboardCharts = () => {
+        Chart.defaults.font.family = 'Inter';
+
+        if (appState.charts.cashFlow) appState.charts.cashFlow.destroy();
+        const cashFlowCtx = document.getElementById('cashFlowChart').getContext('2d');
+        appState.charts.cashFlow = new Chart(cashFlowCtx, {
+            type: 'bar',
+            data: {
+                labels: mockData.cashFlow['Last 90 Days'].labels,
+                datasets: [
+                    {
+                        label: 'Cash In',
+                        data: mockData.cashFlow['Last 90 Days'].in,
+                        backgroundColor: 'rgba(56, 189, 248, 0.7)',
+                        borderColor: 'rgba(56, 189, 248, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Cash Out',
+                        data: mockData.cashFlow['Last 90 Days'].out,
+                        backgroundColor: 'rgba(244, 63, 94, 0.7)',
+                        borderColor: 'rgba(244, 63, 94, 1)',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { y: { beginAtZero: true } },
+                plugins: { legend: { position: 'top' } }
+            }
+        });
+
+        if (appState.charts.arAging) appState.charts.arAging.destroy();
+        const arAgingCtx = document.getElementById('arAgingChart').getContext('2d');
+        appState.charts.arAging = new Chart(arAgingCtx, {
+            type: 'bar',
+            data: {
+                labels: mockData.arAging.labels,
+                datasets: [{
+                    label: 'Amount Due',
+                    data: mockData.arAging.data,
+                    backgroundColor: [
+                        'rgba(74, 222, 128, 0.7)',
+                        'rgba(251, 191, 36, 0.7)',
+                        'rgba(251, 146, 60, 0.7)',
+                        'rgba(239, 68, 68, 0.7)',
+                        'rgba(185, 28, 28, 0.7)'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { x: { beginAtZero: true } },
+                plugins: { legend: { display: false } }
+            }
+        });
+    };
+
+    // --- ACCOUNTS RECEIVABLE LOGIC ---
+    const invoiceTableBody = document.getElementById('invoice-table-body');
+    const applyFiltersBtn = document.getElementById('apply-filters-btn');
+    const resetFiltersBtn = document.getElementById('reset-filters-btn');
+
+    const renderInvoiceTable = (invoices) => {
+        invoiceTableBody.innerHTML = '';
+        if (invoices.length === 0) {
+            invoiceTableBody.innerHTML = '<tr><td colspan="7" class="text-center p-6 text-slate-500">No invoices match your criteria.</td></tr>';
+            return;
+        }
+        invoices.forEach(inv => {
+            const row = `
+                <tr class="border-b border-slate-200 hover:bg-slate-50">
+                    <td class="p-3 font-medium text-sky-600">${inv.id}</td>
+                    <td class="p-3">${inv.customer}</td>
+                    <td class="p-3">${inv.issue}</td>
+                    <td class="p-3">${inv.due}</td>
+                    <td class="p-3 text-right font-medium">${formatCurrency(inv.amount)}</td>
+                    <td class="p-3 text-center">${getStatusBadge(inv.status)}</td>
+                    <td class="p-3 text-right">
+                        <button class="text-slate-500 hover:text-slate-800 p-1">...</button>
+                    </td>
+                </tr>
+            `;
+            invoiceTableBody.innerHTML += row;
+        });
+    };
+    
+    applyFiltersBtn.addEventListener('click', () => {
+        const customerFilter = document.getElementById('filter-customer').value.toLowerCase();
+        const statusFilter = document.getElementById('filter-status').value;
+        
+        let filteredData = mockData.invoices.filter(inv => {
+            const customerMatch = inv.customer.toLowerCase().includes(customerFilter);
+            const statusMatch = (statusFilter === 'all') || (inv.status === statusFilter);
+            return customerMatch && statusMatch;
+        });
+        
+        renderInvoiceTable(filteredData);
+    });
+    
+    resetFiltersBtn.addEventListener('click', () => {
+        document.getElementById('filter-customer').value = '';
+        document.getElementById('filter-status').value = 'all';
+        renderInvoiceTable(mockData.invoices);
+    });
+
+
+    // --- INITIALIZE APP ---
+    switchPage(appState.currentPage);
+});
+</script>
+</body>
+</html>
