@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounting Web App Prototype</title>
+    <!-- Chosen Palette: Professional Neutrals & Muted Blue -->
+    <!-- Application Structure Plan: A standard SaaS layout with a persistent, collapsible left sidebar for primary module navigation and a main content area that dynamically displays the selected module's UI. This structure, directly reflecting the source blueprint, prioritizes task-based efficiency by keeping core functions consistently accessible. The default view is a customizable dashboard, with other modules like A/R and Settings accessible in a single click, facilitating a goal-oriented user flow. -->
+    <!-- Visualization & Content Choices: Dashboard: Goal=Overview -> Chart.js Bar/Stacked-Bar & HTML KPI cards. Interaction=Timeframe filter. Justification=Provides a multi-faceted, at-a-glance view of financial health. A/R List: Goal=Manage Invoices -> Interactive HTML table. Interaction=Advanced filtering panel. Justification=Most effective for managing record lists. Create Invoice: Goal=Streamline Entry -> HTML Form in a Modal. Interaction=Contextual data entry. Justification=Keeps user in context. All visuals use Canvas or HTML/CSS, no SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content"></div>
+            <div class="logo">
+                <h1>AFU Accounting Web App</h1>
+            </div>
+            <div class="user-info" id="user-selection">
+                <span id="user-name"></span>
+                <a href="#logout" class="Logout-button">Logout</a>
+            </div>>
+    </header>
+        <div class="app-container"></div>
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#ar-list">A/R List</a></li>
+                    <li><a href="#create-invoice">Create Invoice</a></li>
+                    <li><a href="#settings">Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <section id="dashboard" class="module">
+                <!-- Dashboard content will be dynamically loaded here -->
+            </section>
+            <section id="ar-list" class="module">
+                <!-- A/R List content will be dynamically loaded here -->
+            </section>
+            <section id="create-invoice" class="module">
+                <!-- Create Invoice content will be dynamically loaded here -->
+            </section>
+            <section id="settings" class="module">
+                <!-- Settings content will be dynamically loaded here -->
+            </section>
+        </main>
+    
+
+    <script src="scripts.js"></script>
+</body>
+
+
+        
+
