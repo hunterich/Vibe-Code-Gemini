@@ -19,7 +19,7 @@
             <div class="user-info" id="user-selection">
                 <span id="user-name"></span>
                 <a href="#logout" class="Logout-button">Logout</a>
-            </div>>
+            </div>
     </header>
         <div class="app-container"></div>
         <aside class="sidebar">
@@ -40,6 +40,33 @@
             </section>
             <section id="ar-list" class="module">
                 <!-- A/R List content will be dynamically loaded here -->
+                  <div id="page-ar" class="page-content hidden">
+                    <div class="mb-6">
+                        <h1>Accounts Receivable</h1>
+                        <br>
+                        <p>Manage all money coming into your business. Create invoices, track payments, and view customer histories.</p>
+                    </div>
+                     <div class="mb-6">
+                         <label for="filter-customer" >Customer</label>
+                            <input type="text" id="filter-customer" placeholder="Search customer name..." >
+                    </div>
+                    <div class="mb-6">
+                        <label for="filter-status" >Status</label>
+                            <select id="filter-status" >
+                                    <option value="all">All Statuses</option>
+                                    <option value="Paid">Paid</option>
+                                    <option value="Overdue">Overdue</option>
+                                     <option value="Sent">Sent</option>
+                                    <option value="Draft">Draft</option>
+                            </select>
+                    </div>
+                    <div>
+                        <label for="filter-date-start">Date Range</label>
+                         <div>
+                            <input type="date" id="filter-date-start">
+                            <input type="date"id="filter-date-end"></div>
+                                        
+                     </div>
             </section>
             <section id="create-invoice" class="module">
                 <!-- Create Invoice content will be dynamically loaded here -->

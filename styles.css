@@ -43,7 +43,7 @@ body {
 }
 .nav-menu {
     display: flex;
-    flex-direction: column; /* Vertical layout for navigation items */
+    flex-direction: row; /* Vertical layout for navigation items */
     background-color: #e74c3c; /* Navigation background color */
     margin: auto; /* Center the navigation menu */
     padding: 20px; /* Space between navigation items */
