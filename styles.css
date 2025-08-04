@@ -38,3 +38,20 @@ body {
 .logout-button:hover {
     background-color: #c0392b;
 }
+.app-content {
+   grid-area: menu; /* Assigns this area to the menu */
+}
+.nav-menu {
+    display: flex;
+    flex-direction: column; /* Vertical layout for navigation items */
+    background-color: #e74c3c; /* Navigation background color */
+    margin: auto; /* Center the navigation menu */
+    padding: 20px; /* Space between navigation items */
+}
+.main-content {
+    grid-area: content; /* Assigns this area to the main content */
+    padding: 20px; /* Space around the main content */
+    background-color: white; /* White background for the main content */
+    border-radius: 10px; /* Rounded corners for the main content */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Subtle shadow for depth */
+}
