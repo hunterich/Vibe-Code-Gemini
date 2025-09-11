@@ -18,7 +18,7 @@
             </div>
             <div class="user-info" id="user-selection">
                 <span id="user-name"></span>
-                <a href="#logout" class="Logout-button">Logout</a>
+                <a href="#logout" class="logout-button">Logout</a>
             </div>
     </header>
         <div class="app-container"></div>
@@ -26,8 +26,8 @@
             <nav class="nav-menu">
                 <ul>
                     <li><a href="#dashboard">Dashboard</a></li>
-                    <li><a href="#ar-list">A/R List</a></li>
-                    <li><a href="#ap-list">A/P List</a></li>
+                    <li><a href="#ar-list">Accounts Receivable</a></li>
+                    <li><a href="#ap-list">Accounts Payable</a></li>
                     <li><a href="#inventory">Inventory</a></li>
                     <li><a href="#reporting">Reporting</a></li>
                     <li><a href="#settings">Settings</a></li>
@@ -40,36 +40,15 @@
             </section>
             <section id="ar-list" class="module">
                 <!-- A/R List content will be dynamically loaded here -->
-                  <div id="page-ar" class="page-content hidden">
-                    <div class="mb-6">
-                        <h1>Accounts Receivable</h1>
-                        <br>
-                        <p>Manage all money coming into your business. Create invoices, track payments, and view customer histories.</p>
-                    </div>
-                     <div class="mb-6">
-                         <label for="filter-customer" >Customer</label>
-                            <input type="text" id="filter-customer" placeholder="Search customer name..." >
-                    </div>
-                    <div class="mb-6">
-                        <label for="filter-status" >Status</label>
-                            <select id="filter-status" >
-                                    <option value="all">All Statuses</option>
-                                    <option value="Paid">Paid</option>
-                                    <option value="Overdue">Overdue</option>
-                                     <option value="Sent">Sent</option>
-                                    <option value="Draft">Draft</option>
-                            </select>
-                    </div>
-                    <div>
-                        <label for="filter-date-start">Date Range</label>
-                         <div>
-                            <input type="date" id="filter-date-start">
-                            <input type="date"id="filter-date-end"></div>
-                                        
-                     </div>
             </section>
-            <section id="create-invoice" class="module">
-                <!-- Create Invoice content will be dynamically loaded here -->
+            <section id="ap-list" class="module">
+                <!-- A/P List content will be dynamically loaded here -->
+            </section>
+            <section id="inventory" class="module">
+                <!-- Inventory content will be dynamically loaded here -->
+            </section>
+            <section id="reporting" class="module">
+                <!-- Reporting content will be dynamically loaded here -->
             </section>
             <section id="settings" class="module">
                 <!-- Settings content will be dynamically loaded here -->
@@ -79,7 +58,3 @@
 
     <script src="scripts.js"></script>
 </body>
-
-
-        
-

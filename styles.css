@@ -1,57 +1,121 @@
-/* Basic body reset */
-body {
-    margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #f4f4f4; /* A light grey for the page body */
-}
-/* The main header container */
-.app-header {
-    background-color: #2c3e50; /* This is your 'block color' */
-    color: white;
-    padding: 10px 0; /* Add some vertical padding */
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Optional: adds a nice shadow */
+/* ===================================
+   PROFESSIONAL ACCOUNTING APP DESIGN SYSTEM
+   =================================== */
+
+:root {
+  /* Color Palette */
+  --color-primary: #4A90E2;
+  --color-primary-dark: #357ABD;
+  --color-success: #28a745;
+  --color-danger: #dc3545;
+  --color-warning: #ffc107;
+  
+  /* Neutral Colors */
+  --color-white: #FFFFFF;
+  --color-light: #F8F9FA;
+  --color-border: #E0E6ED;
+  --color-text-secondary: #7A8A99;
+  --color-dark: #343A40;
+  --color-darker: #212529;
+
+  /* Sizing */
+  --header-height: 60px;
+  --sidebar-width: 250px;
+
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Border Radius & Shadow */
+  --radius: 0.375rem;
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
 }
 
-/* Inner container for layout */
-.header-content {
-    max-width: 1200px; /* Set a max width for content */
-    margin: 0 auto;    /* Center the content container */
-    padding: 0 20px;   /* Padding on the sides */
-    display: flex;     /* THE KEY: Enables Flexbox layout */
-    justify-content: space-between; /* Pushes children to opposite ends */
-    align-items: center; /* Vertically aligns items in the middle */
+/* Base & Layout */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-family);
+  color: var(--color-dark);
+  background-color: var(--color-light);
+  display: grid;
+  height: 100vh;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: var(--header-height) 1fr;
+  grid-template-areas: "header header" "sidebar main";
 }
-/* The user info container on the right */
-.user-info {
-    display: flex;
-    align-items: center;
-    gap: 15px; /* Creates space between the user's name, avatar, and logout link */
+
+h1 { font-size: 1.75rem; font-weight: 600; }
+.module-description { color: var(--color-text-secondary); margin-top: 0.25rem; max-width: 600px; }
+
+/* Header */
+.app-header {
+  grid-area: header;
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  z-index: 1000;
 }
-.logout-button {
-    color: white;
-    text-decoration: none;
-    background-color: #e74c3c;
-    padding: 8px 15px;
-    border-radius: 5px;
-    transition: background-color 0.3s;
-}
-.logout-button:hover {
-    background-color: #c0392b;
-}
-.app-content {
-   grid-area: menu; /* Assigns this area to the menu */
-}
-.nav-menu {
-    display: flex;
-    flex-direction: row; /* Vertical layout for navigation items */
-    background-color: #e74c3c; /* Navigation background color */
-    margin: auto; /* Center the navigation menu */
-    padding: 20px; /* Space between navigation items */
-}
-.main-content {
-    grid-area: content; /* Assigns this area to the main content */
-    padding: 20px; /* Space around the main content */
-    background-color: white; /* White background for the main content */
-    border-radius: 10px; /* Rounded corners for the main content */
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Subtle shadow for depth */
-}
+.header-content { display: none; }
+.logo h1 { font-size: 1.25rem; }
+.user-info { display: flex; align-items: center; gap: 1rem; }
+.logout-button { color: var(--color-white); text-decoration: none; background-color: var(--color-danger); padding: 0.5rem 1rem; border-radius: var(--radius); font-size: 0.875rem; transition: background-color 0.2s ease; }
+.logout-button:hover { background-color: #c82333; }
+
+/* Sidebar */
+.sidebar { grid-area: sidebar; background-color: var(--color-darker); overflow-y: auto; }
+.nav-menu ul { list-style: none; padding: 1rem 0; }
+.nav-menu a { display: block; padding: 0.8rem 1.5rem; color: #adb5bd; text-decoration: none; transition: all 0.2s ease; border-left: 3px solid transparent; }
+.nav-menu a:hover { background-color: rgba(255,255,255,0.05); color: white; }
+.nav-menu a.active { background-color: rgba(255,255,255,0.05); color: white; border-left-color: var(--color-primary); }
+
+/* Main Content Area */
+.main-content { grid-area: main; padding: 2rem; overflow-y: auto; }
+.module { display: none; }
+.module.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.page-content { background-color: var(--color-white); padding: 2rem; border-radius: var(--radius); border: 1px solid var(--color-border); }
+
+/* KPI Dashboard Cards */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.kpi-card { background-color: var(--color-white); padding: 1.5rem; border-radius: var(--radius); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm); }
+.kpi-card h2 { font-size: 1rem; color: var(--color-text-secondary); margin-bottom: 0.5rem; }
+.kpi-card .kpi-value { font-size: 2rem; font-weight: 600; color: var(--color-dark); }
+.kpi-card small { color: var(--color-text-secondary); }
+.kpi-card.status-overdue { border-left: 4px solid var(--color-danger); }
+
+/* Table Styles */
+.table-container { margin-top: 2rem; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 1rem; border-bottom: 1px solid var(--color-border); }
+th { background-color: var(--color-light); font-weight: 600; font-size: 0.875rem; text-transform: uppercase; color: var(--color-text-secondary); }
+tbody tr:hover { background-color: #F8F9FA; }
+
+/* Status Badges */
+.status { padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
+.status.paid { background-color: #D4EDDA; color: #155724; }
+.status.overdue { background-color: #F8D7DA; color: #721C24; }
+.status.sent { background-color: #D1ECF1; color: #0C5460; }
+.status.low-stock { background-color: #FFF3CD; color: #856404; margin-left: 1rem; }
+
+/* Reporting Module */
+.report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.report-card { padding: 1.5rem; border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.report-card h3 { margin-bottom: 0.5rem; }
+.report-card p { color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 1rem; }
+
+/* Settings Module */
+.settings-form { margin-top: 2rem; max-width: 600px; }
+.form-section { margin-bottom: 2rem; }
+.form-section h2 { font-size: 1.25rem; margin-bottom: 1rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.5rem; }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
+.form-group input { width: 100%; padding: 0.75rem; border: 1px solid var(--color-border); border-radius: var(--radius); font-size: 1rem; }
+
+/* Buttons */
+.btn { background-color: var(--color-text-secondary); color: var(--color-white); border: none; padding: 0.6rem 1.2rem; font-size: 0.9rem; border-radius: var(--radius); cursor: pointer; transition: background-color 0.2s ease; }
+.btn:hover { background-color: #5a6268; }
+.btn-primary { background-color: var(--color-primary); }
+.btn-primary:hover { background-color: var(--color-primary-dark); }
