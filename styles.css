@@ -71,6 +71,65 @@ h1 { font-size: 1.75rem; font-weight: 600; }
 .nav-menu a:hover { background-color: rgba(255,255,255,0.05); color: white; }
 .nav-menu a.active { background-color: rgba(255,255,255,0.05); color: white; border-left-color: var(--color-primary); }
 
+/* ===================================
+   SECONDARY NAVIGATION STYLES (Add to CSS)
+   =================================== */
+
+/* Style for the parent menu item */
+.nav-menu .has-submenu > a {
+    position: relative; /* Needed for the arrow */
+}
+
+/* Arrow indicator for sub-menus */
+.nav-menu .has-submenu > a::after {
+    content: '▶';
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(0deg);
+    font-size: 0.6em;
+    transition: transform 0.3s ease;
+}
+
+/* Rotated arrow for open sub-menus */
+.nav-menu .has-submenu.open > a::after {
+    transform: translateY(-50%) rotate(90deg);
+}
+
+/* Sub-menu container */
+.submenu {
+    list-style: none;
+    background-color: rgba(0, 0, 0, 0.2);
+    /* Hide the sub-menu by default */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-in-out;
+}
+
+/* Style for open sub-menu */
+.nav-menu .has-submenu.open > .submenu {
+    /* Set a max-height large enough to show all items */
+    max-height: 300px; 
+}
+
+/* Sub-menu links */
+.submenu a {
+    padding-left: 2.5rem !important; /* Indent sub-menu items */
+    font-size: 0.9rem;
+    color: #ced4da !important; /* Slightly lighter color */
+}
+
+.submenu a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Style for active sub-menu link */
+.submenu a.active {
+    color: var(--color-white) !important;
+    background-color: transparent !important;
+    border-left-color: transparent !important; /* We only want the main link to have the border */
+}
+
 /* Main Content Area */
 .main-content { grid-area: main; padding: 2rem; overflow-y: auto; }
 .module { display: none; }

@@ -22,39 +22,101 @@
             </div>
     </header>
         <div class="app-container"></div>
-        <aside class="sidebar">
-            <nav class="nav-menu">
-                <ul>
-                    <li><a href="#dashboard">Dashboard</a></li>
-                    <li><a href="#ar-list">Accounts Receivable</a></li>
-                    <li><a href="#ap-list">Accounts Payable</a></li>
-                    <li><a href="#inventory">Inventory</a></li>
-                    <li><a href="#reporting">Reporting</a></li>
-                    <li><a href="#settings">Settings</a></li>
+        <!-- REPLACE this in your HTML -->
+<aside class="sidebar">
+    <nav class="nav-menu">
+        <ul>
+            <li><a href="#dashboard">Dashboard</a></li>
+            
+            <li class="has-submenu">
+                <!-- Points to the main invoices page -->
+                <a href="#ar-invoices">Accounts Receivable</a>
+                <ul class="submenu">
+                    <li><a href="#ar-orders">Orders</a></li>
+                    <li><a href="#ar-invoices">Invoices</a></li>
+                    <li><a href="#ar-inbound">In-bound</a></li>
+                    <li><a href="#ar-returns">Returns</a></li>
+                    <li><a href="#ar-payments">Payments</a></li>
                 </ul>
-            </nav>
-        </aside>
-        <main class="main-content">
-            <section id="dashboard" class="module">
-                <!-- Dashboard content will be dynamically loaded here -->
-            </section>
-            <section id="ar-list" class="module">
-                <!-- A/R List content will be dynamically loaded here -->
-            </section>
-            <section id="ap-list" class="module">
-                <!-- A/P List content will be dynamically loaded here -->
-            </section>
-            <section id="inventory" class="module">
-                <!-- Inventory content will be dynamically loaded here -->
-            </section>
-            <section id="reporting" class="module">
-                <!-- Reporting content will be dynamically loaded here -->
-            </section>
-            <section id="settings" class="module">
-                <!-- Settings content will be dynamically loaded here -->
-            </section>
-        </main>
-    
+            </li>
 
-    <script src="scripts.js"></script>
+            <li class="has-submenu">
+                <!-- Points to the main bills page -->
+                <a href="#ap-bills">Accounts Payable</a>
+                <ul class="submenu">
+                    <li><a href="#ap-bills">Bills</a></li>
+                    <li><a href="#ap-vendors">Vendors</a></li>
+                    <li><a href="#ap-payments">Payments</a></li>
+                </ul>
+            </li>
+
+            <li class="has-submenu">
+                 <!-- Points to the main inventory list page -->
+                <a href="#inventory-list">Inventory</a>
+                <ul class="submenu">
+                    <li><a href="#inventory-warehouse">Warehouse</a></li>
+                    <li><a href="#inventory-list">Inventory List</a></li>
+                    <li><a href="#inventory-adjustments">Stock Adjustment</a></li>
+                </ul>
+            </li>
+
+            <li><a href="#reporting">Reporting</a></li>
+            <li><a href="#settings">Settings</a></li>
+        </ul>
+    </nav>
+</aside>
+        <!-- REPLACE this in your HTML -->
+<main class="main-content">
+    <section id="dashboard" class="module">
+        <!-- Dashboard content will be dynamically loaded here -->
+    </section>
+    <!-- Accounts Receivable Modules -->
+    <section id="ar-orders" class="module">
+        <!-- A/R Orders content will be loaded here -->
+    </section>
+    <section id="ar-invoices" class="module">
+        <!-- A/R Invoices content will be loaded here -->
+    </section>
+    <section id="ar-inbound" class="module">
+        <!-- A/R In-bound content will be loaded here -->
+    </section>
+    <section id="ar-returns" class="module">
+        <!-- A/R Returns content will be loaded here -->
+    </section>
+    <section id="ar-payments" class="module">
+        <!-- A/R Payments content will be loaded here -->
+    </section>
+
+    <!-- Accounts Payable Modules -->
+    <section id="ap-bills" class="module">
+        <!-- A/P Bills content will be loaded here -->
+    </section>
+    <section id="ap-vendors" class="module">
+        <!-- A/P Vendors content will be loaded here -->
+    </section>
+    <section id="ap-payments" class="module">
+        <!-- A/P Payments content will be loaded here -->
+    </section>
+
+    <!-- Inventory Modules -->
+    <section id="inventory-warehouse" class="module">
+        <!-- Inventory Warehouse content will be loaded here -->
+    </section>
+    <section id="inventory-list" class="module">
+        <!-- Inventory List content will be loaded here -->
+    </section>
+    <section id="inventory-adjustments" class="module">
+        <!-- Inventory Stock Adjustment content will be loaded here -->
+    </section>
+
+    <!-- Main Modules -->
+    <section id="reporting" class="module">
+        <!-- Reporting content will be dynamically loaded here -->
+    </section>
+    <section id="settings" class="module">
+        <!-- Settings content will be dynamically loaded here -->
+    </section>
+</main>
+
+<script src="scripts.js"></script>
 </body>
