@@ -1,3 +1,23 @@
+    <section id="chart-of-accounts" class="module">
+        <!-- Chart of Accounts content will be loaded here -->
+        <!-- Search/Filter Bar for Chart of Accounts -->
+        <form id="coa-search-form" class="search-form" style="display:none; margin-bottom:1.5rem;">
+            <input type="text" id="coa-code" placeholder="Account Code" />
+            <input type="text" id="coa-name" placeholder="Account Name" />
+            <select id="coa-type">
+                <option value="">All Types</option>
+                <option value="Asset">Asset</option>
+                <option value="Liability">Liability</option>
+                <option value="Equity">Equity</option>
+                <option value="Revenue">Revenue</option>
+                <option value="Expense">Expense</option>
+            </select>
+            <input type="number" id="coa-balance-min" placeholder="Min Balance" step="0.01" style="width:110px;" />
+            <input type="number" id="coa-balance-max" placeholder="Max Balance" step="0.01" style="width:110px;" />
+            <button type="submit" class="btn btn-primary">Search</button>
+            <button type="button" id="coa-reset" class="btn">Reset</button>
+        </form>
+    </section>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -73,9 +93,42 @@
     <!-- Accounts Receivable Modules -->
     <section id="ar-orders" class="module">
         <!-- A/R Orders content will be loaded here -->
+        <!-- Search/Filter Bar for AR Orders -->
+        <form id="ar-orders-search-form" class="search-form" style="display:none; margin-bottom:1.5rem;">
+            <input type="text" id="ar-orders-number" placeholder="Order Number" />
+            <input type="text" id="ar-orders-customer" placeholder="Customer Name" />
+            <input type="date" id="ar-orders-date-from" placeholder="From Date" />
+            <input type="date" id="ar-orders-date-to" placeholder="To Date" />
+            <select id="ar-orders-status">
+                <option value="">All Statuses</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Processing">Processing</option>
+                <option value="Pending">Pending</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Search</button>
+            <button type="button" id="ar-orders-reset" class="btn">Reset</button>
+        </form>
     </section>
     <section id="ar-invoices" class="module">
         <!-- A/R Invoices content will be loaded here -->
+        <!-- Search/Filter Bar for Invoices -->
+        <form id="invoice-search-form" class="search-form" style="display:none; margin-bottom:1.5rem;">
+            <input type="text" id="invoice-customer" placeholder="Customer Name" />
+            <input type="text" id="invoice-number" placeholder="Invoice Number" />
+            <input type="number" id="invoice-amount-min" placeholder="Min Amount" min="0" step="0.01" style="width:110px;" />
+            <input type="number" id="invoice-amount-max" placeholder="Max Amount" min="0" step="0.01" style="width:110px;" />
+            <input type="date" id="invoice-date-from" placeholder="From Date" />
+            <input type="date" id="invoice-date-to" placeholder="To Date" />
+            <select id="invoice-status">
+                <option value="">All Statuses</option>
+                <option value="Paid">Paid</option>
+                <option value="Overdue">Overdue</option>
+                <option value="Sent">Sent</option>
+                <option value="Draft">Draft</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Search</button>
+            <button type="button" id="invoice-reset" class="btn">Reset</button>
+        </form>
     </section>
     <section id="ar-inbound" class="module">
         <!-- A/R In-bound content will be loaded here -->
@@ -85,14 +138,49 @@
     </section>
     <section id="ar-payments" class="module">
         <!-- A/R Payments content will be loaded here -->
+        <!-- Search/Filter Bar for AR Payments -->
+        <form id="ar-payments-search-form" class="search-form" style="display:none; margin-bottom:1.5rem;">
+            <input type="text" id="ar-payments-ref" placeholder="Reference Number" />
+            <input type="number" id="ar-payments-amount-min" placeholder="Min Amount" min="0" step="0.01" style="width:110px;" />
+            <input type="number" id="ar-payments-amount-max" placeholder="Max Amount" min="0" step="0.01" style="width:110px;" />
+            <input type="date" id="ar-payments-date-from" placeholder="From Date" />
+            <input type="date" id="ar-payments-date-to" placeholder="To Date" />
+            <input type="text" id="ar-payments-method" placeholder="Payment Method" />
+            <button type="submit" class="btn btn-primary">Search</button>
+            <button type="button" id="ar-payments-reset" class="btn">Reset</button>
+        </form>
     </section>
 
     <!-- Accounts Payable Modules -->
     <section id="ap-bills" class="module">
         <!-- A/P Bills content will be loaded here -->
+        <!-- Search/Filter Bar for Bills -->
+        <form id="bills-search-form" class="search-form" style="display:none; margin-bottom:1.5rem;">
+            <input type="text" id="bills-vendor" placeholder="Vendor Name" />
+            <input type="text" id="bills-number" placeholder="Bill Number" />
+            <input type="number" id="bills-amount-min" placeholder="Min Amount" min="0" step="0.01" style="width:110px;" />
+            <input type="number" id="bills-amount-max" placeholder="Max Amount" min="0" step="0.01" style="width:110px;" />
+            <input type="date" id="bills-date-from" placeholder="From Date" />
+            <input type="date" id="bills-date-to" placeholder="To Date" />
+            <select id="bills-status">
+                <option value="">All Statuses</option>
+                <option value="Paid">Paid</option>
+                <option value="Overdue">Overdue</option>
+                <option value="Sent">Sent</option>
+                <option value="Draft">Draft</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Search</button>
+            <button type="button" id="bills-reset" class="btn">Reset</button>
+        </form>
     </section>
     <section id="ap-vendors" class="module">
         <!-- A/P Vendors content will be loaded here -->
+    </section>
+
+    <section id="ap-orders" class="module" style="display:none;">
+        <!-- A/P Orders content will be loaded here -->
+        <!-- Search/Filter Bar for AP Orders (if needed in future) -->
+        <!-- <form id="ap-orders-search-form" class="search-form" style="display:none; margin-bottom:1.5rem;"> ... </form> -->
     </section>
     <section id="ap-payments" class="module">
         <!-- A/P Payments content will be loaded here -->
@@ -104,6 +192,23 @@
     </section>
     <section id="inventory-list" class="module">
         <!-- Inventory List content will be loaded here -->
+        <!-- Search/Filter Bar for Inventory List -->
+        <form id="inventory-search-form" class="search-form" style="display:none; margin-bottom:1.5rem;">
+            <input type="text" id="inventory-sku" placeholder="SKU" />
+            <input type="text" id="inventory-name" placeholder="Item Name" />
+            <input type="text" id="inventory-category" placeholder="Category" />
+            <input type="text" id="inventory-brand" placeholder="Brand" />
+            <select id="inventory-stock-status">
+                <option value="">All Stock Status</option>
+                <option value="low">Low Stock</option>
+                <option value="in">In Stock</option>
+                <option value="out">Out of Stock</option>
+            </select>
+            <input type="number" id="inventory-price-min" placeholder="Min Price" min="0" step="0.01" style="width:110px;" />
+            <input type="number" id="inventory-price-max" placeholder="Max Price" min="0" step="0.01" style="width:110px;" />
+            <button type="submit" class="btn btn-primary">Search</button>
+            <button type="button" id="inventory-reset" class="btn">Reset</button>
+        </form>
     </section>
     <section id="inventory-adjustments" class="module">
         <!-- Inventory Stock Adjustment content will be loaded here -->
